@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Addarsha Engineering</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <style data-tag="reset-style-sheet">
+      html {  line-height: 1.15;}body {  margin: 0;overflow-x: hidden;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+    </style>
+
+    <style>
+      
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background:#4eb1ca;
+    padding: 40px; /* bigger cards */
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+  }
+
+ .card h3 {
+  margin-top: 0;
+  font-size: 1.8em; /* bigger heading font */
+  color: #000000;
+  margin-bottom: 20px;
+  text-decoration: underline; /* underline the heading */
+  text-underline-offset: 6px; /* pushes the underline slightly down for cleaner look */
+}
+
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1em; /* bigger list font */
+    line-height: 1.6;
+  }
+
+  .card ul li {
+    padding: 8px 0;
+    position: relative;
+    padding-left: 25px;
+  }
+
+  .card ul li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #f2ff00;
+    font-weight: bold;
+  }
+
+  /* Make it responsive for mobile */
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr; /* stack cards on small screens */
+    }
+  }
+</style>
+
+<style>
+.hero-row-container1 {
+  overflow: hidden;
+  width: 100%;
+}
+
+.scroll-wrapper {
+  display: flex;
+  white-space: nowrap;
+}
+
+.scroll-content {
+  display: flex;
+  animation: scroll-left 40s linear infinite;
+}
+
+.scroll-content img {
+  width: 250px;
+  height: 250px;
+  margin-right: 10px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* keyframes for infinite loop */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+</style>
+
+
+    
+<!-- CSS for Gallery -->
+<style>
+  .gallery-section {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 1.5rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    border-radius: 8px;
+  }
+
+  /* Caption hidden at start */
+  .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 14px;
+    padding: 5px;
+    text-align: center;
+    opacity: 0;               /* fully transparent */
+    visibility: hidden;       /* not visible */
+    transform: translateY(100%);
+    transition: all 0.4s ease;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* Hover effect: zoom + reveal caption */
+  .gallery-item:hover img {
+    transform: scale(1.15);
+  }
+  .gallery-item:hover .caption {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+</style>
+    <style data-tag="default-style-sheet">
+      html {
+        font-family: Inter;
+        font-size: 16px;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        line-height: 1.15;
+        color: var(--dl-color-theme-neutral-dark);
+        background: var(--dl-color-theme-neutral-light);
+
+        fill: var(--dl-color-theme-neutral-dark);
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/animate.css@4.1.1/animate.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css"
+    />
+    <style>
+      @keyframes fade-in-left {
+        0% {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <link rel="stylesheet" href="css/style.css" />
+    <div>
+      <link href="css/index.css" rel="stylesheet" />
+
+      <div class="home-container">
+<navbar-wrapper class="navbar-wrapper">
+  <!-- Navbar component -->
+  <header class="navbar-container">
+    <div data-thq="thq-navbar" class="navbar-navbar-interactive">
+      <!-- Logo + Company Name -->
+      <div class="navbar-logo-wrapper">
+        <img
+          alt="Adarsha Engineering"
+          src="images/logo.png"
+          class="navbar-image1"
+        />
+        <span class="navbar-company-name">ADARSHA ENGINEERING</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div data-thq="thq-navbar-nav" class="navbar-desktop-menu">
+  <nav class="navbar-links1">
+    <span class="navbar-link-black"><span>Home</span></span>
+    <span class="navbar-link-black" onclick="scrollToAbout()"><span>About Us</span></span>
+    <span class="navbar-link-black" onclick="scrollToHighlights()"><span>Products</span></span>
+    <span class="navbar-link-black" onclick="scrollToHighlights()"><span>Values</span></span>
+    <span class="navbar-link-black" onclick="scrollToContact()"><span>Contact Us</span></span>
+  </nav>
+</div>
+
+
+      <!-- Burger Menu (Mobile Only) -->
+      <div data-thq="thq-burger-menu" class="navbar-burger-menu" >
+        <svg viewBox="0 0 1024 1024" class="navbar-icon1">
+          <path
+            d="M128 554.667h768c23.552 0 42.667-19.115 
+          42.667-42.667s-19.115-42.667-42.667-42.667h-768
+          c-23.552 0-42.667 19.115-42.667 42.667
+          s19.115 42.667 42.667 42.667zM128 298.667h768
+          c23.552 0 42.667-19.115 42.667-42.667
+          s-19.115-42.667-42.667-42.667h-768
+          c-23.552 0-42.667 19.115-42.667 42.667
+          s19.115 42.667 42.667 42.667zM128 810.667h768
+          c23.552 0 42.667-19.115 42.667-42.667
+          s-19.115-42.667-42.667-42.667h-768
+          c-23.552 0-42.667 19.115-42.667 42.667
+          s19.115 42.667 42.667 42.667z"
+          ></path>
+        </svg>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div data-thq="thq-mobile-menu" class="navbar-mobile-menu">
+        <div class="navbar-nav">
+          <div class="navbar-top">
+            <div class="navbar-logo-wrapper">
+              <img
+                alt="Adarsha Engineering"
+                src="images/logo.png"
+                class="navbar-logo"
+              />
+              <span class="navbar-company-name">ADARSHA ENGINEERING</span>
+            </div>
+            <div data-thq="thq-close-menu" class="navbar-close-menu">
+              <svg viewBox="0 0 1024 1024" class="navbar-icon3">
+                <path
+                  d="M810 274l-238 238 238 238-60 60-238-238
+                 -238 238-60-60 238-238-238-238 60-60
+                 238 238 238-238z"
+                ></path>
+              </svg>
+            </div>
+          </div>
+          <nav class="navbar-links2">
+  <span class="navbar-link-black"><span>Home</span></span>
+  <span class="navbar-link-black" onclick="scrollToAbout()"><span>About Us</span></span>
+  <span class="navbar-link-black" onclick="scrollToHighlights()"><span>Products</span></span>
+  <span class="navbar-link-black" onclick="scrollToHighlights()"><span>Values</span></span>
+  <span class="navbar-link-black" onclick="scrollToContact()"><span>Contact Us</span></span>
+</nav>
+
+        </div>
+      </div>
+    </div>
+  </header>
+</navbar-wrapper>
+          <!--Hero component-->
+     <div class="hero-header78" 
+     style="background-image: url('images/background1.png'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            height: 600px;
+             margin-bottom: 50px;">
+  <div class="hero-column thq-section-padding thq-section-max-width">
+    <div class="hero-content1">
+      <h1 class="hero-text1 thq-heading-1"style="color: white;">
+        <span>WELCOME TO ADARSHA ENGINEERING</span>
+      </h1>
+      <p class="hero-text2 thq-body-large"style="color: white;">
+        <span>
+          Leading Manufacturer of Mechanical Springs, Wire Forms,
+          Clamps,Rod and Pipe Bending components and more
+        </span>
+      </p>
+    </div>
+    <div class="hero-actions">
+      
+    </div>
+  </div>
+</div>
+
+
+
+        </hero-wrapper>
+        <features1-wrapper class="features1-wrapper">
+          <!--Features1 component-->
+          <div class="thq-section-padding">
+            <div class="features1-container2 thq-section-max-width">
+              <div class="features1-image-container">
+                <img
+                  alt="Mechanical Springs Image"
+                  src="images/picture.png"
+                  class="features1-image1 thq-img-ratio-16-9"
+                />
+                
+              </div>
+              <div class="features1-tabs-menu">
+                <div class="features1-tab-horizontal1">
+                  <div class="features1-divider-container1">
+                    <div class="features1-container3"></div>
+                  </div>
+                  <div class="features1-content1">
+                    <h2 class="thq-heading-2">
+                      <span>Mechanical Springs</span>
+                    </h2>
+                    <span class="thq-body-small">
+                      <span>Extensive Custom Spring Capabilities</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="features1-tab-horizontal2">
+                  <div class="features1-divider-container2">
+                    <div class="features1-container4"></div>
+                  </div>
+                  <div class="features1-content2">
+                    <h2 class="thq-heading-2">
+                      <span>Prototyping Capabilities</span>
+                    </h2>
+                    <span class="thq-body-small">
+                      <span>Low Volume Prototyping to Large Scale Runs</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="features1-tab-horizontal3">
+                  <div class="features1-divider-container3">
+                    <div class="features1-container5"></div>
+                  </div>
+                  <div class="features1-content3">
+                    <h2 class="thq-heading-2">
+                      <span>Expert Engineering Assistance</span>
+                    </h2>
+                    <span class="thq-body-small">
+                      <span>Expert Engineering Assistance Available</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </features1-wrapper>
+        <cta-wrapper class="cta-wrapper">
+          <!--About Us component (modified CTA layout, no button)-->
+<div  id='about' class="thq-section-padding">
+  <div class="thq-section-max-width">
+    <div class="cta-accent2-bg">
+      <div class="cta-accent1-bg">
+        <div class="cta-container2">
+          <div class="cta-content">
+            <span class="thq-heading-2">
+              <span>About Us</span>
+            </span>
+            <p class="thq-body-large">
+              <span>
+               Founded in 1995 by Mr. H. C. Sathisha, Adarsha Engineering has grown into a trusted manufacturer of mechanical springs, wire forms, and clamps, based in Bangalore, India. We also specialize in rod and pipe bending, as well as thread rolling, serving customers across the country with reliable and innovative solutions.
+
+With over 25 years of expertise, we provide end-to-end spring solutions — from low-volume prototypes to large-scale production runs. Every product is engineered with precision, manufactured with care, and finished with advanced heat treatment to ensure durability and maximum stress relief.
+
+At Adarsha Engineering, our core values of customer satisfaction, quality, responsiveness, support, and environmental responsibility guide everything we do. Backed by modern machines and skilled professionals, we are committed to delivering exceptional service and dependable results tailored to your needs.
+              </span>
+            </p>
+          </div>
+          <!-- Removed button section -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="highlights" class="thq-section-padding">
+  <div class="thq-section-max-width">
+    <span class="thq-heading-2">
+      <span>Adarsha Engineering Highlights</span>
+    </span>
+    <p class="thq-body-large">
+      <span>
+        Explore our <strong>Products</strong>, <strong>Values</strong>, <strong>Why Choose Us</strong>, and <strong>Means of Production</strong>.  
+        Each card below highlights the strengths that define Adarsha Engineering.
+      </span>
+    </p>
+
+    <!-- Card Grid -->
+    <div class="grid">
+      <div class="card">
+        <h3>Our Products</h3>
+        <ul>
+          <li>Mechanical Springs</li>
+          <li>Wire Forms</li>
+          <li>Clamps</li>
+          <li>Rod & Pipe Bending</li>
+          <li>Thread Rolling</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Our Values</h3>
+        <ul>
+          <li>Customer Satisfaction</li>
+          <li>Quality</li>
+          <li>Responsiveness</li>
+          <li>Support</li>
+          <li>Environment</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Why Choose Us?</h3>
+        <ul>
+          <li>Extensive Custom Spring Capabilities</li>
+          <li>Expert Engineering Assistance</li>
+          <li>Low Volume to Large Scale Runs</li>
+          <li>25+ Years Experience</li>
+          <li>Personal Attention</li>
+          <li>Heat Treatment for Stress Relief</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Means of Production</h3>
+        <ul>
+          <li>Automatic Spring Coiling Machine</li>
+          <li>Thread Rolling Machine</li>
+          <li>Pipe Bending Machine</li>
+          <li>Rod Bending Machine</li>
+          <li>Mechanical Presses</li>
+          <li>Wire Straightening Machines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Gallery Section -->
+<div class="thq-section-padding">
+  <div class="thq-section-max-width">
+    <div class="gallery-section">
+      <h2 class="thq-heading-2">Our Gallery</h2>
+      <div class="gallery-container">
+        
+        <div class="gallery-item">
+  <img src="images/pic.png" alt="Mechanical Spring"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic2.png" alt="Wire Forms"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic3.png" alt="Clamps"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic4.png" alt="Pipe Bending"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic5.png" alt="Thread Rolling"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic6.png" alt="Workshop"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic7.png" alt="Machine Tools"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic8.png" alt="Rod Bending"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic9.png" alt="Wire Coiling"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic10.png" alt="Custom Springs"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic11.png" alt="Assembly Line"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic12.png" alt="Storage Area"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic13.png" alt="Packaging"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic14.png" alt="Quality Check"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+<div class="gallery-item">
+  <img src="images/pic15.png" alt="Finished Products"
+    class="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
+  
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+        </cta-wrapper>
+        <features2-wrapper class="features2-wrapper">
+          <!--Features2 component-->
+          <div class="thq-section-padding">
+            <div class="features2-container2 thq-section-max-width">
+              <div class="features2-tabs-menu">
+                <div class="features2-tab-horizontal1">
+                  <div class="features2-divider-container1">
+                    <div class="features2-container3"></div>
+                  </div>
+                  <div class="features2-content1">
+                    <h2 class="thq-heading-2">
+                      <span>Extensive Custom Spring Capabilities</span>
+                    </h2>
+                    <span class="thq-body-small">
+                      <span>
+                        We offer a wide range of custom spring capabilities to
+                        meet your specific needs.
+                      </span>
+                    </span>
+                  </div>
+                </div>
+                <div class="features2-tab-horizontal2">
+                  <div class="features2-divider-container2">
+                    <div class="features2-container4"></div>
+                  </div>
+                  <div class="features2-content2">
+                    <h2 class="thq-heading-2">
+                      <span>Expert Engineering Assistance Available</span>
+                    </h2>
+                    <span class="thq-body-small">
+                      <span>
+                        Our team of experienced engineers is available to
+                        provide expert assistance throughout the manufacturing
+                        process.
+                      </span>
+                    </span>
+                  </div>
+                </div>
+                <div class="features2-tab-horizontal3">
+                  <div class="features2-divider-container3">
+                    <div class="features2-container5"></div>
+                  </div>
+                  <div class="features2-content3">
+                    <h2 class="thq-heading-2">
+                      <span>Low Volume Prototyping to Large Scale Runs</span>
+                    </h2>
+                    <span class="thq-body-small">
+                      <span>
+                        Whether you need a small batch for prototyping or a
+                        large-scale production run, we can accommodate your
+                        requirements.
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="features2-image-container">
+                <img
+                  alt="Custom Spring Capabilities Image Alt"
+                  src="images/picture2.jpg"
+                  class="features2-image1 thq-img-ratio-16-9"
+                />
+               
+              </div>
+            </div>
+          </div>
+        </features2-wrapper>
+       
+          
+          <!--Steps component-->
+          <div class="steps-container1 thq-section-padding">
+            <div class="steps-max-width thq-section-max-width">
+              <div class="steps-container2 thq-grid-2">
+                <div class="steps-section-header">
+                  <h2 class="thq-heading-2">
+                    Discover the Power of Our Products
+                  </h2>
+                  <p class="thq-body-large">
+                    At Adarsha Engineering, we combine deep technical expertise with precision manufacturing to deliver reliable spring and wire form solutions. From the initial idea to the final product, our process ensures every detail is carefully crafted to meet your exact requirements. With innovative design practices, advanced machinery, and uncompromising quality checks, we provide products that not only perform but also stand the test of time.
+                  </p>
+                  <div class="steps-actions">
+                    
+                  </div>
+                </div>
+                <div class="steps-container3">
+                  <div class="steps-container4 thq-card">
+                    <h2 class="thq-heading-2"><span>Consultation</span></h2>
+                    <span class="steps-text14 thq-body-small">
+                      <span>
+                        Discuss your spring requirements with our expert
+                        engineers to determine the best solution for your needs.
+                      </span>
+                    </span>
+                    <label class="steps-text15 thq-heading-3">01</label>
+                  </div>
+                  <div class="steps-container5 thq-card">
+                    <h2 class="thq-heading-2">
+                      <span>Design &amp; Prototyping</span>
+                    </h2>
+                    <span class="steps-text17 thq-body-small">
+                      <span>
+                        Our team will work on designing and prototyping the
+                        springs or wire forms based on the agreed
+                        specifications.
+                      </span>
+                    </span>
+                    <label class="steps-text18 thq-heading-3">02</label>
+                  </div>
+                  <div class="steps-container6 thq-card">
+                    <h2 class="thq-heading-2"><span>Manufacturing</span></h2>
+                    <span class="steps-text20 thq-body-small">
+                      <span>
+                        Using our state-of-the-art machinery, we will
+                        manufacture the springs, wire forms, clamps, and perform
+                        bending and rolling as needed.
+                      </span>
+                    </span>
+                    <label class="steps-text21 thq-heading-3">03</label>
+                  </div>
+                  <div class="steps-container7 thq-card">
+                    <h2 class="thq-heading-2">
+                      <span>Quality Check &amp; Delivery</span>
+                    </h2>
+                    <span class="steps-text23 thq-body-small">
+                      <span>
+                        Each product undergoes rigorous quality checks to ensure
+                        it meets our standards before being delivered to you.
+                      </span>
+                    </span>
+                    <label class="steps-text24 thq-heading-3">04</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </steps-wrapper>
+        <testimonial-wrapper class="testimonial-wrapper">
+          
+          <!--Contact component-->
+          <div id="contact-section" class="contact-contact20 thq-section-padding">
+            <div class="contact-max-width thq-section-max-width">
+              <div class="contact-section-title">
+                <span class="thq-body-small">
+                  <span>Get in touch with us today!</span>
+                </span>
+                <div class="contact-content1">
+                  <h2 class="thq-heading-2"><span>Contact Details</span></h2>
+                  <p class="contact-text3 thq-body-large">
+                   
+                  </p>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-content2">
+                  <svg viewBox="0 0 1024 1024" class="thq-icon-medium">
+                    <path
+                      d="M854 342v-86l-342 214-342-214v86l342 212zM854 170q34 0 59 26t25 60v512q0 34-25 60t-59 26h-684q-34 0-59-26t-25-60v-512q0-34 25-60t59-26h684z"
+                    ></path>
+                  </svg>
+                  <div class="contact-contact-info1">
+                    <div class="contact-content3">
+                      <h3 class="contact-text4 thq-heading-3">Email</h3>
+                      <p class="contact-text5 thq-body-large">
+                        <span>
+                          Contact us through Email
+                        </span>
+                      </p>
+                    </div>
+                    <span class="contact-email thq-body-small">
+                      <span>adarshaengg@gmail.com</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="contact-content4">
+                  <svg viewBox="0 0 1024 1024" class="thq-icon-medium">
+                    <path
+                      d="M282 460q96 186 282 282l94-94q20-20 44-10 72 24 152 24 18 0 30 12t12 30v150q0 18-12 30t-30 12q-300 0-513-213t-213-513q0-18 12-30t30-12h150q18 0 30 12t12 30q0 80 24 152 8 26-10 44z"
+                    ></path>
+                  </svg>
+                  <div class="contact-contact-info2">
+                    <div class="contact-content5">
+                      <h3 class="contact-text6 thq-heading-3">Phone</h3>
+                      <p class="contact-text7 thq-body-large">
+                        <span>
+                          Contact number:
+                        </span>
+                      </p>
+                    </div>
+                    <span class="contact-phone thq-body-small">
+                      <span>+91 9341247220</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="contact-content6">
+                  <svg viewBox="0 0 1024 1024" class="thq-icon-medium">
+                    <path
+                      d="M512 0c-176.732 0-320 143.268-320 320 0 320 320 704 320 704s320-384 320-704c0-176.732-143.27-320-320-320zM512 512c-106.040 0-192-85.96-192-192s85.96-192 192-192 192 85.96 192 192-85.96 192-192 192z"
+                    ></path>
+                  </svg>
+                  <div class="contact-contact-info3">
+                    <div class="contact-content7">
+                      <h3 class="contact-text8 thq-heading-3">Office</h3>
+                      <p class="contact-text9 thq-body-large">
+                        <span>
+                          Address:
+                        </span>
+                      </p>
+                    </div>
+                    <span class="contact-address thq-body-small">
+                      <span>
+                        Adarsha Engineering #129, Pete Chanappa Industrial
+                        Estate, Kamakshipalya, Bangalore 560079
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </contact-wrapper>
+       
+              </div>
+              <div class="footer-credits">
+                <div class="thq-divider-horizontal"></div>
+                <div class="footer-row">
+                  
+                  </div>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </footer-wrapper>
+      </div>
+    </div>
+    <script
+      data-section-id="navbar"
+      src="https://unpkg.com/@teleporthq/teleport-custom-scripts"
+    ></script>
+    
+<script>
+  function scrollToContact() {
+    document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+<script>
+  function scrollToAbout() {
+    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+<script>
+  function scrollToHighlights() {
+    document.getElementById('highlights').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+<script>
+  const burger = document.querySelector('.navbar-burger-menu');
+  const mobileMenu = document.querySelector('.navbar-mobile-menu');
+  const closeMenu = document.querySelector('.navbar-close-menu');
+
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.add('active');
+  });
+
+  closeMenu.addEventListener('click', () => {
+    mobileMenu.classList.remove('active');
+  });
+</script>
+  </body>
+</html>
